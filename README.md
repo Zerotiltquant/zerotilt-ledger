@@ -3,7 +3,7 @@
 ![Live Audit](https://img.shields.io/badge/LIVE_AUDIT-ONLINE-10B981?style=flat-square)
 ![Rule-Based](https://img.shields.io/badge/SYSTEM-100%25_RULE--BASED-8B5CF6?style=flat-square)
 ![Copy-Ready Pairs](https://img.shields.io/badge/PAIRS-67_COPY--READY-22D3EE?style=flat-square)
-![Hard Kill-Switch](https://img.shields.io/badge/KILL--SWITCH-5_LOSSES_%2F_-5%25_DAY-FF7A66?style=flat-square)
+![Hard Kill-Switch](https://img.shields.io/badge/KILL--SWITCH-5_LOSSES_%2F_%E2%88%925%25_DAY-FF7A66?style=flat-square)
 ![Daily SHA-256 Ledger](https://img.shields.io/badge/LEDGER-DAILY_SHA--256-F5B546?style=flat-square)
 
 **Zero Emotion. Hard Kill-Switch. Public Ledger.**
