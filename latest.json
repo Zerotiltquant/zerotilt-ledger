@@ -1,0 +1,110 @@
+{
+  "project": "P3",
+  "brand": "ZeroTilt",
+  "date": "2026-12-22",
+  "generated_at": "2026-12-22T22:54:38+09:00",
+  "generated_at_utc": "2026-12-22T13:54:38Z",
+  "source": {
+    "proof_id": "3c3f34617438",
+    "data_fresh": true,
+    "as_of": "2026-12-22T22:54:09+09:00",
+    "proof_url": "https://66-42-41-18.sslip.io/proof",
+    "api_url": "https://66-42-41-18.sslip.io/api/proof"
+  },
+  "live": {
+    "day": 3,
+    "hours": 56.4,
+    "return_pct": 0.04,
+    "today_return_pct": 0.0,
+    "max_drawdown_pct": -0.08,
+    "closed_trades": 0,
+    "open_positions": 0,
+    "wins": 0,
+    "losses": 0,
+    "win_rate_pct": null,
+    "cum_r": 0.0,
+    "avg_r": null,
+    "trades_today": 0,
+    "r_today": 0.0
+  },
+  "risk": {
+    "kill_switch": {
+      "used": 0,
+      "total": 5,
+      "halted": false
+    },
+    "daily_loss_guard": {
+      "day_pnl_pct": 0.0,
+      "loss_used_pct": 0.0,
+      "limit_pct": 5.0,
+      "halted_today": false
+    },
+    "max_risk_pct_per_trade": 1.5,
+    "max_leverage": 20.0,
+    "margin_cap_pct": 90.0
+  },
+  "universe": {
+    "copy_ready_pairs": 67,
+    "master_universe": 76,
+    "scanned_live": 69
+  },
+  "rules": [
+    {
+      "no": 2,
+      "name": "1H StockBee Momentum Burst",
+      "timeframe": "1H",
+      "side": "long",
+      "state": "ARMED",
+      "distance_to_trigger_pct": 1.79,
+      "progress_pct": 27.9,
+      "eligible": 43,
+      "near": 0
+    },
+    {
+      "no": 3,
+      "name": "4H Donchian Breakout",
+      "timeframe": "4H",
+      "side": "long",
+      "state": "ARMED",
+      "distance_to_trigger_pct": 2.95,
+      "progress_pct": 0.0,
+      "eligible": 2,
+      "near": 0
+    },
+    {
+      "no": 4,
+      "name": "4H Breakdown Re-Entry",
+      "timeframe": "4H",
+      "side": "short",
+      "state": "OFFLINE",
+      "distance_to_trigger_pct": null,
+      "progress_pct": null,
+      "eligible": null,
+      "near": null
+    },
+    {
+      "no": 6,
+      "name": "1H Distribution Breakdown",
+      "timeframe": "1H",
+      "side": "short",
+      "state": "OFFLINE",
+      "distance_to_trigger_pct": null,
+      "progress_pct": null,
+      "eligible": null,
+      "near": null
+    }
+  ],
+  "trades_today": [],
+  "open_positions": [],
+  "backtest_reference": {
+    "multiple_7y": 2482.7,
+    "avg_r": 0.557,
+    "win_rate_pct": 38.7,
+    "mdd_pct": -57.9,
+    "profit_factor": 1.89,
+    "trades": 1407,
+    "note": "Backtest includes fees, slippage and funding. Past results do not guarantee future returns."
+  },
+  "legal": "Not financial advice. Past backtests and live results do not guarantee future returns. Restricted regions excluded (US, UK, JP, CA, AU, EEA, etc.).",
+  "sha256": "12f974871697c36cc98411390e3f16fd63a22ac60f91badc8f11723e2a867aa9"
+}
