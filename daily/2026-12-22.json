@@ -2,18 +2,21 @@
   "project": "P3",
   "brand": "ZeroTilt",
   "date": "2026-12-22",
-  "generated_at": "2026-12-22T22:54:38+09:00",
-  "generated_at_utc": "2026-12-22T13:54:38Z",
+  "generated_at": "2026-12-22T23:18:26+09:00",
+  "generated_at_utc": "2026-12-22T14:18:26Z",
   "source": {
-    "proof_id": "3c3f34617438",
+    "proof_id": "a3a54735d1d9",
     "data_fresh": true,
-    "as_of": "2026-12-22T22:54:09+09:00",
+    "as_of": "2026-12-22T23:18:01+09:00",
     "proof_url": "https://66-42-41-18.sslip.io/proof",
-    "api_url": "https://66-42-41-18.sslip.io/api/proof"
+    "api_url": "https://66-42-41-18.sslip.io/api/proof",
+    "telegram_url": "https://t.me/zerotiltquant",
+    "x_url": "https://x.com/zerotiltquant",
+    "github_url": "https://github.com/Zerotiltquant/zerotilt-ledger"
   },
   "live": {
     "day": 3,
-    "hours": 56.4,
+    "hours": 56.8,
     "return_pct": 0.04,
     "today_return_pct": 0.0,
     "max_drawdown_pct": -0.08,
@@ -41,7 +44,11 @@
     },
     "max_risk_pct_per_trade": 1.5,
     "max_leverage": 20.0,
-    "margin_cap_pct": 90.0
+    "margin_cap_pct": 90.0,
+    "daily_entry_cap": 12,
+    "per_symbol_cap": 2,
+    "cooldown_hours": 24.0,
+    "poll_seconds": 30.0
   },
   "universe": {
     "copy_ready_pairs": 67,
@@ -55,10 +62,10 @@
       "timeframe": "1H",
       "side": "long",
       "state": "ARMED",
-      "distance_to_trigger_pct": 1.79,
-      "progress_pct": 27.9,
-      "eligible": 43,
-      "near": 0
+      "distance_to_trigger_pct": 0.65,
+      "progress_pct": 73.7,
+      "eligible": 45,
+      "near": 1
     },
     {
       "no": 3,
@@ -66,8 +73,8 @@
       "timeframe": "4H",
       "side": "long",
       "state": "ARMED",
-      "distance_to_trigger_pct": 2.95,
-      "progress_pct": 0.0,
+      "distance_to_trigger_pct": 2.61,
+      "progress_pct": 8.1,
       "eligible": 2,
       "near": 0
     },
@@ -97,14 +104,45 @@
   "trades_today": [],
   "open_positions": [],
   "backtest_reference": {
+    "period": "Jan 2020 – Dec 2026",
+    "markets": 78,
+    "timeframe": "1H",
     "multiple_7y": 2482.7,
     "avg_r": 0.557,
     "win_rate_pct": 38.7,
     "mdd_pct": -57.9,
     "profit_factor": 1.89,
     "trades": 1407,
+    "sum_r": 783.4,
+    "months": 82.6,
+    "trades_per_month": 17.0,
+    "long": {
+      "multiple_7y": 92.32,
+      "avg_r": 0.7,
+      "win_rate_pct": 35.0,
+      "mdd_pct": -58.2,
+      "profit_factor": 1.99,
+      "trades": 705,
+      "months": 82.5,
+      "sum_r": 493.5
+    },
+    "short": {
+      "multiple_7y": 19.75,
+      "avg_r": 0.363,
+      "win_rate_pct": 41.3,
+      "mdd_pct": -50.7,
+      "profit_factor": 1.65,
+      "trades": 756,
+      "months": 38.2,
+      "sum_r": 274.3
+    },
+    "costs_included": [
+      "fees",
+      "slippage",
+      "funding"
+    ],
     "note": "Backtest includes fees, slippage and funding. Past results do not guarantee future returns."
   },
   "legal": "Not financial advice. Past backtests and live results do not guarantee future returns. Restricted regions excluded (US, UK, JP, CA, AU, EEA, etc.).",
-  "sha256": "12f974871697c36cc98411390e3f16fd63a22ac60f91badc8f11723e2a867aa9"
+  "sha256": "a828befc6b0d4f870bc1793f223020f07d77fb78ad1f29158832e9ff5400d118"
 }
