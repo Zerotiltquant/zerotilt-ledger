@@ -26,26 +26,26 @@ that powers the live page — nothing here is typed by hand.
 
 | Metric | Value |
 |---|---:|
-| Live Day | 3 |
+| Live Day | 4 |
 | Closed trades | 0 |
 | Cumulative R | 0.00R |
-| Return since start | +0.04% |
+| Return since start | +0.02% |
 | Today | 0.00% |
 | Live max drawdown | — |
 | Win rate | — |
 | Open positions | 0 |
 | Kill switch | 0 / 5 |
 | Daily loss guard | 0.00% used of −5% |
-| As of | 2026-12-22 23:18 KST |
+| As of | 2026-12-23 21:50 KST |
 
 ## The 4 rules
 
 | # | Rule | Timeframe | Side | Live state | Distance to trigger |
 |---|---|---|---:|---:|---:|
-| ② | 1H StockBee Momentum Burst | 1H | LONG | ARMED | 0.65% away |
-| ③ | 4H Donchian Breakout | 4H | LONG | ARMED | 2.61% away |
-| ④ | 4H Breakdown Re-Entry | 4H | SHORT | OFFLINE | — |
-| ⑥ | 1H Distribution Breakdown | 1H | SHORT | OFFLINE | — |
+| ② | 1H StockBee Momentum Burst | 1H | LONG | ARMED | -0.07% away |
+| ③ | 4H Donchian Breakout | 4H | LONG | ARMED | 2.47% away |
+| ④ | 4H Breakdown Re-Entry | 4H | SHORT | ARMED | 0.88% away |
+| ⑥ | 1H Distribution Breakdown | 1H | SHORT | ARMED | — |
 
 - ② and ③ are the long engine · ④ and ⑥ are the short engine (switches on when the short bot goes live).
 - Board states: ARMED = watching · IN POSITION = trade open · OFFLINE = engine not live.
@@ -84,7 +84,7 @@ Each `daily/YYYY-MM-DD.json` carries a `sha256` field: the SHA-256 of the canoni
 ```python
 import hashlib, json
 
-doc = json.load(open("daily/2026-12-22.json", encoding="utf-8"))
+doc = json.load(open("daily/2026-12-23.json", encoding="utf-8"))
 claimed = doc.pop("sha256")
 
 def canon(x):
@@ -104,6 +104,7 @@ The same hash appears in the snapshot table below, on the live dashboard ledger 
 | Date (KST) | Live Day | Closed trades (cum) | Cum R | Return since start | Win rate | Kill switch | SHA-256 |
 |---|---:|---:|---:|---:|---:|---:|---|
 | [2026-12-22](daily/2026-12-22.json) | 3 | 0 | 0.00R | +0.04% | — | 0/5 | `a828befc6b0d…` |
+| [2026-12-23](daily/2026-12-23.json) | 4 | 0 | 0.00R | +0.02% | — | 0/5 | `c4c5203cb5fe…` |
 
 ## What is published — and what is not
 

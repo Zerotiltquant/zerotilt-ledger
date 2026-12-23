@@ -1,13 +1,13 @@
 {
   "project": "P3",
   "brand": "ZeroTilt",
-  "date": "2026-12-22",
-  "generated_at": "2026-12-22T23:18:26+09:00",
-  "generated_at_utc": "2026-12-22T14:18:26Z",
+  "date": "2026-12-23",
+  "generated_at": "2026-12-23T21:50:17+09:00",
+  "generated_at_utc": "2026-12-23T12:50:17Z",
   "source": {
-    "proof_id": "a3a54735d1d9",
+    "proof_id": "7c1bd51cb42b",
     "data_fresh": true,
-    "as_of": "2026-12-22T23:18:01+09:00",
+    "as_of": "2026-12-23T21:50:16+09:00",
     "proof_url": "https://66-42-41-18.sslip.io/proof",
     "api_url": "https://66-42-41-18.sslip.io/api/proof",
     "telegram_url": "https://t.me/zerotiltquant",
@@ -15,11 +15,11 @@
     "github_url": "https://github.com/Zerotiltquant/zerotilt-ledger"
   },
   "live": {
-    "day": 3,
-    "hours": 56.8,
-    "return_pct": 0.04,
+    "day": 4,
+    "hours": 79.3,
+    "return_pct": 0.02,
     "today_return_pct": 0.0,
-    "max_drawdown_pct": -0.08,
+    "max_drawdown_pct": -0.07,
     "closed_trades": 0,
     "open_positions": 0,
     "wins": 0,
@@ -53,7 +53,7 @@
   "universe": {
     "copy_ready_pairs": 67,
     "master_universe": 76,
-    "scanned_live": 69
+    "scanned_live": 58
   },
   "rules": [
     {
@@ -62,10 +62,10 @@
       "timeframe": "1H",
       "side": "long",
       "state": "ARMED",
-      "distance_to_trigger_pct": 0.65,
-      "progress_pct": 73.7,
+      "distance_to_trigger_pct": -0.07,
+      "progress_pct": 100.0,
       "eligible": 45,
-      "near": 1
+      "near": 4
     },
     {
       "no": 3,
@@ -73,9 +73,9 @@
       "timeframe": "4H",
       "side": "long",
       "state": "ARMED",
-      "distance_to_trigger_pct": 2.61,
-      "progress_pct": 8.1,
-      "eligible": 2,
+      "distance_to_trigger_pct": 2.47,
+      "progress_pct": 26.1,
+      "eligible": 1,
       "near": 0
     },
     {
@@ -83,18 +83,18 @@
       "name": "4H Breakdown Re-Entry",
       "timeframe": "4H",
       "side": "short",
-      "state": "OFFLINE",
-      "distance_to_trigger_pct": null,
-      "progress_pct": null,
-      "eligible": null,
-      "near": null
+      "state": "ARMED",
+      "distance_to_trigger_pct": 0.88,
+      "progress_pct": 58.9,
+      "eligible": 8,
+      "near": 1
     },
     {
       "no": 6,
       "name": "1H Distribution Breakdown",
       "timeframe": "1H",
       "side": "short",
-      "state": "OFFLINE",
+      "state": "ARMED",
       "distance_to_trigger_pct": null,
       "progress_pct": null,
       "eligible": null,
@@ -144,5 +144,5 @@
     "note": "Backtest includes fees, slippage and funding. Past results do not guarantee future returns."
   },
   "legal": "Not financial advice. Past backtests and live results do not guarantee future returns. Restricted regions excluded (US, UK, JP, CA, AU, EEA, etc.).",
-  "sha256": "a828befc6b0d4f870bc1793f223020f07d77fb78ad1f29158832e9ff5400d118"
+  "sha256": "c4c5203cb5fe6b225850a467deaab82ef2c00169a696a96dcee60e3de89261ff"
 }
