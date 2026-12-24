@@ -1,13 +1,13 @@
 {
   "project": "P3",
   "brand": "ZeroTilt",
-  "date": "2026-12-23",
-  "generated_at": "2026-12-23T21:50:17+09:00",
-  "generated_at_utc": "2026-12-23T12:50:17Z",
+  "date": "2026-12-24",
+  "generated_at": "2026-12-24T21:50:27+09:00",
+  "generated_at_utc": "2026-12-24T12:50:27Z",
   "source": {
-    "proof_id": "7c1bd51cb42b",
+    "proof_id": "079a1b1e3d1c",
     "data_fresh": true,
-    "as_of": "2026-12-23T21:50:16+09:00",
+    "as_of": "2026-12-24T21:50:14+09:00",
     "proof_url": "https://66-42-41-18.sslip.io/proof",
     "api_url": "https://66-42-41-18.sslip.io/api/proof",
     "telegram_url": "https://t.me/zerotiltquant",
@@ -15,11 +15,11 @@
     "github_url": "https://github.com/Zerotiltquant/zerotilt-ledger"
   },
   "live": {
-    "day": 4,
-    "hours": 79.3,
+    "day": 5,
+    "hours": 103.3,
     "return_pct": 0.02,
     "today_return_pct": 0.0,
-    "max_drawdown_pct": -0.07,
+    "max_drawdown_pct": -0.11,
     "closed_trades": 0,
     "open_positions": 0,
     "wins": 0,
@@ -53,7 +53,7 @@
   "universe": {
     "copy_ready_pairs": 67,
     "master_universe": 76,
-    "scanned_live": 58
+    "scanned_live": 51
   },
   "rules": [
     {
@@ -62,10 +62,10 @@
       "timeframe": "1H",
       "side": "long",
       "state": "ARMED",
-      "distance_to_trigger_pct": -0.07,
-      "progress_pct": 100.0,
-      "eligible": 45,
-      "near": 4
+      "distance_to_trigger_pct": 0.45,
+      "progress_pct": 81.7,
+      "eligible": 26,
+      "near": 1
     },
     {
       "no": 3,
@@ -73,9 +73,9 @@
       "timeframe": "4H",
       "side": "long",
       "state": "ARMED",
-      "distance_to_trigger_pct": 2.47,
-      "progress_pct": 26.1,
-      "eligible": 1,
+      "distance_to_trigger_pct": 1.51,
+      "progress_pct": 54.3,
+      "eligible": 2,
       "near": 0
     },
     {
@@ -84,10 +84,10 @@
       "timeframe": "4H",
       "side": "short",
       "state": "ARMED",
-      "distance_to_trigger_pct": 0.88,
-      "progress_pct": 58.9,
-      "eligible": 8,
-      "near": 1
+      "distance_to_trigger_pct": 1.83,
+      "progress_pct": 26.9,
+      "eligible": 17,
+      "near": 0
     },
     {
       "no": 6,
@@ -144,5 +144,5 @@
     "note": "Backtest includes fees, slippage and funding. Past results do not guarantee future returns."
   },
   "legal": "Not financial advice. Past backtests and live results do not guarantee future returns. Restricted regions excluded (US, UK, JP, CA, AU, EEA, etc.).",
-  "sha256": "c4c5203cb5fe6b225850a467deaab82ef2c00169a696a96dcee60e3de89261ff"
+  "sha256": "d60a6d49d19acd2d2265ecc9d4c4cfbb57a8370419e82d769fb4155635f69321"
 }
