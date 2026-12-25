@@ -64,6 +64,10 @@ that powers the live page — nothing here is typed by hand.
 | Re-entry cooldown | 24 h after a stop-out |
 | Scan interval | 30 s |
 
+## Free open-source indicator
+
+**ZeroTilt Risk Shield & Kill-Switch HUD [Free]** — a free Pine Script v5 risk-management overlay for TradingView: position sizing, stop distance, 1R–3R guide levels, 5-loss kill switch and daily −5% stop. No entry signals. Source and install guide: [indicators/](indicators/)
+
 ## 7-year backtest (Jan 2020 – Dec 2026)
 
 | Run | 7-yr multiple | Avg R | Win rate | Max drawdown | Profit factor | Trades | Sum R |

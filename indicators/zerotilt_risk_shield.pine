@@ -1,0 +1,172 @@
+//@version=5
+// ============================================================================
+//  ZeroTilt Risk Shield & Kill-Switch HUD [Free]
+//  A free risk-management overlay for discretionary and systematic traders.
+//
+//  WHAT IT DOES
+//    · Fixed-fraction position sizing (default 1.5% of the account per trade)
+//    · Stop distance from ATR, a % distance, or a manual stop price
+//    · Margin estimate at your max leverage
+//    · 1R / 2R / 3R guide levels
+//    · 5-consecutive-loss kill switch counter (you log losses manually)
+//    · Daily -5.0% stop guard (you enter today's P&L % manually)
+//    · alertcondition() events for kill-switch, daily stop and stop guide
+//
+//  WHAT IT DOES NOT DO
+//    · No entry signals. No strategy. No win-rate claims. No profit targets
+//      other than the 1R-3R guide levels of the stop YOU define.
+//    · It cannot read your exchange account. Every number you log is manual
+//      and stays on your TradingView chart.
+//
+//  Not financial advice. Estimates exclude fees, slippage and funding.
+// ============================================================================
+indicator("ZeroTilt Risk Shield & Kill-Switch HUD [Free]", shorttitle="ZeroTilt Risk Shield", overlay=true)
+
+// ── 1 · Account (manual) ────────────────────────────────────────────────────
+grpAcc       = "1 · Account (manual values)"
+accountSize  = input.float(defval=1000.0, title="Account size (USDT)", minval=10.0, step=100.0, group=grpAcc)
+riskPct      = input.float(defval=1.5, title="Risk per trade (%)", minval=0.05, maxval=10.0, step=0.05, group=grpAcc)
+maxLeverage  = input.float(defval=20.0, title="Max leverage (x)", minval=1.0, maxval=125.0, step=1.0, group=grpAcc)
+
+// ── 2 · Stop-loss definition ────────────────────────────────────────────────
+grpStop   = "2 · Stop-loss width"
+stopMode  = input.string(defval="ATR", title="Stop mode", options=["ATR", "Percent", "Manual price"], group=grpStop)
+isLong    = input.bool(defval=true, title="Long direction (stop below, targets above)", group=grpStop)
+atrLen    = input.int(defval=14, title="ATR length", minval=1, group=grpStop)
+atrMult   = input.float(defval=2.0, title="ATR multiplier", minval=0.25, step=0.25, group=grpStop)
+stopPctIn = input.float(defval=2.0, title="Stop distance (%)", minval=0.05, step=0.1, group=grpStop)
+manualStop = input.float(defval=0.0, title="Manual stop price (0 = off)", minval=0.0, group=grpStop)
+showLevels = input.bool(defval=false, title="Plot stop & 1R–3R guide lines", group=grpStop)
+
+// ── 3 · Circuit breakers (manual journal) ───────────────────────────────────
+grpGuard     = "3 · Circuit breakers (manual log)"
+consecLosses = input.int(defval=0, title="Consecutive losses so far", minval=0, maxval=20, group=grpGuard)
+maxConsec    = input.int(defval=5, title="Kill switch: consecutive losses", minval=1, maxval=20, group=grpGuard)
+dailyPnlPct  = input.float(defval=0.0, title="Today's P&L (%)", minval=-100.0, maxval=100.0, step=0.05, group=grpGuard)
+dailyCapPct  = input.float(defval=5.0, title="Daily stop (%)", minval=0.5, maxval=50.0, step=0.5, group=grpGuard)
+
+// ── 4 · HUD ─────────────────────────────────────────────────────────────────
+grpHud  = "4 · HUD"
+showHud = input.bool(defval=true, title="Show HUD table", group=grpHud)
+hudPosIn = input.string(defval="Top right", title="HUD position", options=["Top right", "Bottom right", "Top left", "Bottom left"], group=grpHud)
+hudSizeIn = input.string(defval="Small", title="HUD text size", options=["Tiny", "Small", "Normal"], group=grpHud)
+
+// ── Palette ─────────────────────────────────────────────────────────────────
+COL_BG    = color.new(#07090D, 10)
+COL_ROW   = color.new(#141B27, 12)
+COL_LINE  = color.new(#94A3B8, 72)
+COL_TXT   = #F3F5F9
+COL_MUT   = #A9B2C2
+COL_DIM   = #7C8798
+COL_GREEN = #34D399
+COL_AMBER = #F5B546
+COL_RED   = #FF7A66
+COL_CYAN  = #22D3EE
+
+// ── Risk math ───────────────────────────────────────────────────────────────
+float atrVal    = ta.atr(atrLen)
+float atrStop   = atrVal * atrMult
+float pctStop   = close * stopPctIn / 100.0
+float manStop   = manualStop > 0.0 ? math.abs(close - manualStop) : na
+float stopDist  = stopMode == "ATR" ? atrStop : stopMode == "Percent" ? pctStop : manStop
+bool  validStop = not na(stopDist) and stopDist > 0.0
+float stopD     = validStop ? stopDist : na
+float stopPrice = validStop ? (isLong ? close - stopD : close + stopD) : na
+float stopDistPct = validStop ? stopD / close * 100.0 : na
+
+float riskAmt   = accountSize * riskPct / 100.0
+float qty       = validStop ? riskAmt / stopD : na
+float notional  = validStop ? qty * close : na
+float margin    = validStop ? notional / math.max(maxLeverage, 1.0) : na
+float marginPct = validStop ? margin / accountSize * 100.0 : na
+bool  marginOver = validStop and margin > accountSize
+
+float tp1 = validStop ? (isLong ? close + stopD : close - stopD) : na
+float tp2 = validStop ? (isLong ? close + stopD * 2.0 : close - stopD * 2.0) : na
+float tp3 = validStop ? (isLong ? close + stopD * 3.0 : close - stopD * 3.0) : na
+
+// ── Circuit breakers ────────────────────────────────────────────────────────
+bool ksArmed = consecLosses >= maxConsec
+bool ksNear  = consecLosses == maxConsec - 1 and not ksArmed
+bool dailyHit = dailyPnlPct <= -dailyCapPct
+bool dayNear  = dailyPnlPct <= -dailyCapPct * 0.6 and not dailyHit
+bool halted  = ksArmed or dailyHit
+
+string statusTxt = ksArmed ? "HALT · KILL-SWITCH" : dailyHit ? "HALT · DAILY STOP" : marginOver ? "CHECK · MARGIN > ACCOUNT" : ksNear ? "CAUTION · 1 LOSS TO HALT" : dayNear ? "CAUTION · DAILY STOP NEAR" : "ACTIVE"
+color  statusCol = halted ? COL_RED : (marginOver or ksNear or dayNear) ? COL_AMBER : COL_GREEN
+
+color ksCol   = ksArmed ? COL_RED : ksNear ? COL_AMBER : COL_TXT
+color dayCol  = dailyHit ? COL_RED : dayNear ? COL_AMBER : COL_TXT
+color riskCol = riskPct > 1.5 ? COL_AMBER : COL_TXT
+
+// ── Formatting helpers (literal formats only — simple-const format strings) ─
+f_price(float v) => na(v) ? "—" : str.tostring(v, format.mintick)
+f1(float v) => na(v) ? "—" : str.tostring(v, "#.#")
+f2(float v) => na(v) ? "—" : str.tostring(v, "#.##")
+f4(float v) => na(v) ? "—" : str.tostring(v, "#.####")
+f2g(float v) => na(v) ? "—" : str.tostring(v, "#,###.##")
+
+string riskLine   = f2(riskPct) + "%  ·  " + f2g(riskAmt) + " USDT"
+string stopLine   = validStop ? f2(stopDistPct) + "%  ·  " + f_price(stopPrice) : "set a stop"
+string sizeLine   = validStop ? f4(qty) + " units  ·  " + f2g(notional) : "—"
+string tgtLine    = validStop ? f_price(tp1) + "  /  " + f_price(tp2) + "  /  " + f_price(tp3) : "—"
+string marginLine = validStop ? f2g(margin) + "  (" + f2(marginPct) + "%)" : "—"
+string ksLine     = str.tostring(consecLosses) + " / " + str.tostring(maxConsec) + (ksArmed ? "  ·  HALT" : "")
+string dayLine    = f2(dailyPnlPct) + "%  /  −" + f2(dailyCapPct) + "%"
+
+// ── HUD table (top-right by default) ────────────────────────────────────────
+pos = hudPosIn == "Top right" ? position.top_right : hudPosIn == "Bottom right" ? position.bottom_right : hudPosIn == "Top left" ? position.top_left : position.bottom_left
+txtSize = hudSizeIn == "Tiny" ? size.tiny : hudSizeIn == "Small" ? size.small : size.normal
+
+var table hud = table.new(position=pos, columns=2, rows=10, bgcolor=COL_BG, border_color=COL_LINE, border_width=1, frame_color=COL_LINE, frame_width=1)
+
+if barstate.islast
+    if showHud
+        table.cell(hud, 0, 0, "ZEROTILT · RISK SHIELD [FREE]", text_color=COL_GREEN, text_size=txtSize, text_halign=text.align_center, bgcolor=COL_ROW)
+        table.merge_cells(hud, 0, 0, 1, 0)
+
+        table.cell(hud, 0, 1, "Status", text_color=COL_DIM, text_size=txtSize, text_halign=text.align_left)
+        table.cell(hud, 1, 1, statusTxt, text_color=statusCol, text_size=txtSize, text_halign=text.align_right)
+
+        table.cell(hud, 0, 2, "Risk / trade", text_color=COL_DIM, text_size=txtSize, text_halign=text.align_left)
+        table.cell(hud, 1, 2, riskLine, text_color=riskCol, text_size=txtSize, text_halign=text.align_right)
+
+        table.cell(hud, 0, 3, "Stop distance", text_color=COL_DIM, text_size=txtSize, text_halign=text.align_left)
+        table.cell(hud, 1, 3, stopLine, text_color=COL_TXT, text_size=txtSize, text_halign=text.align_right)
+
+        table.cell(hud, 0, 4, "Position size", text_color=COL_DIM, text_size=txtSize, text_halign=text.align_left)
+        table.cell(hud, 1, 4, sizeLine, text_color=COL_TXT, text_size=txtSize, text_halign=text.align_right)
+
+        table.cell(hud, 0, 5, "1R / 2R / 3R", text_color=COL_DIM, text_size=txtSize, text_halign=text.align_left)
+        table.cell(hud, 1, 5, tgtLine, text_color=COL_CYAN, text_size=txtSize, text_halign=text.align_right)
+
+        table.cell(hud, 0, 6, "Margin @ " + f1(maxLeverage) + "x", text_color=COL_DIM, text_size=txtSize, text_halign=text.align_left)
+        table.cell(hud, 1, 6, marginLine, text_color=marginOver ? COL_AMBER : COL_TXT, text_size=txtSize, text_halign=text.align_right)
+
+        table.cell(hud, 0, 7, "Kill switch", text_color=COL_DIM, text_size=txtSize, text_halign=text.align_left)
+        table.cell(hud, 1, 7, ksLine, text_color=ksCol, text_size=txtSize, text_halign=text.align_right)
+
+        table.cell(hud, 0, 8, "Daily stop", text_color=COL_DIM, text_size=txtSize, text_halign=text.align_left)
+        table.cell(hud, 1, 8, dayLine, text_color=dayCol, text_size=txtSize, text_halign=text.align_right)
+
+        table.cell(hud, 0, 9, "Guides only · no entry signals · not financial advice", text_color=COL_DIM, text_size=size.tiny, text_halign=text.align_center)
+        table.merge_cells(hud, 0, 9, 1, 9)
+    else
+        table.clear(hud, 0, 0, 1, 9)
+
+// ── Optional guide lines (off by default) ───────────────────────────────────
+plot(showLevels ? stopPrice : na, title="Stop guide", color=COL_RED, linewidth=1)
+plot(showLevels ? tp1 : na, title="1R guide", color=COL_GREEN, linewidth=1)
+plot(showLevels ? tp2 : na, title="2R guide", color=color.new(#34D399, 50), linewidth=1)
+plot(showLevels ? tp3 : na, title="3R guide", color=COL_CYAN, linewidth=1)
+
+// ── Alerts (risk guards only — never an entry signal) ───────────────────────
+float stopSafe  = nz(stopPrice)
+bool  stopCross = isLong ? ta.crossunder(close, stopSafe) : ta.crossover(close, stopSafe)
+bool  stopTouched = validStop and stopCross
+
+alertcondition(ksArmed, title="ZeroTilt · Kill-switch HALT", message="ZeroTilt Risk Shield: {{ticker}} — kill switch reached ({{close}}). No new entries until you review and reset your loss streak.")
+alertcondition(ksNear, title="ZeroTilt · 1 loss from kill-switch", message="ZeroTilt Risk Shield: {{ticker}} — one loss away from the kill switch. Stay mechanical ({{close}}).")
+alertcondition(dailyHit, title="ZeroTilt · Daily stop HALT", message="ZeroTilt Risk Shield: {{ticker}} — daily loss limit reached ({{close}}). Trading halts for the rest of the day.")
+alertcondition(halted, title="ZeroTilt · Any guard HALT", message="ZeroTilt Risk Shield: {{ticker}} — a circuit breaker is active ({{close}}). No new entries before reset.")
+alertcondition(stopTouched, title="ZeroTilt · Stop guide touched", message="ZeroTilt Risk Shield: {{ticker}} closed through the guide stop level ({{close}}).")
