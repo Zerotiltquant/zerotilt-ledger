@@ -1,13 +1,13 @@
 {
   "project": "P3",
   "brand": "ZeroTilt",
-  "date": "2026-12-25",
-  "generated_at": "2026-12-25T21:50:23+09:00",
-  "generated_at_utc": "2026-12-25T12:50:23Z",
+  "date": "2026-12-26",
+  "generated_at": "2026-12-26T21:50:24+09:00",
+  "generated_at_utc": "2026-12-26T12:50:24Z",
   "source": {
-    "proof_id": "5fc53d9061f3",
+    "proof_id": "415bef4f6038",
     "data_fresh": true,
-    "as_of": "2026-12-25T21:50:15+09:00",
+    "as_of": "2026-12-26T21:50:19+09:00",
     "proof_url": "https://66-42-41-18.sslip.io/proof",
     "api_url": "https://66-42-41-18.sslip.io/api/proof",
     "telegram_url": "https://t.me/zerotiltquant",
@@ -15,11 +15,11 @@
     "github_url": "https://github.com/Zerotiltquant/zerotilt-ledger"
   },
   "live": {
-    "day": 6,
-    "hours": 127.3,
+    "day": 7,
+    "hours": 151.3,
     "return_pct": 0.02,
     "today_return_pct": 0.0,
-    "max_drawdown_pct": -0.08,
+    "max_drawdown_pct": -0.07,
     "closed_trades": 0,
     "open_positions": 0,
     "wins": 0,
@@ -53,7 +53,7 @@
   "universe": {
     "copy_ready_pairs": 67,
     "master_universe": 76,
-    "scanned_live": 55
+    "scanned_live": 49
   },
   "rules": [
     {
@@ -62,9 +62,9 @@
       "timeframe": "1H",
       "side": "long",
       "state": "ARMED",
-      "distance_to_trigger_pct": -1.1,
-      "progress_pct": 100.0,
-      "eligible": 46,
+      "distance_to_trigger_pct": 1.9,
+      "progress_pct": 23.5,
+      "eligible": 47,
       "near": 0
     },
     {
@@ -73,10 +73,10 @@
       "timeframe": "4H",
       "side": "long",
       "state": "ARMED",
-      "distance_to_trigger_pct": 0.58,
-      "progress_pct": 76.5,
-      "eligible": 2,
-      "near": 2
+      "distance_to_trigger_pct": 2.13,
+      "progress_pct": 73.0,
+      "eligible": 1,
+      "near": 0
     },
     {
       "no": 4,
@@ -84,10 +84,10 @@
       "timeframe": "4H",
       "side": "short",
       "state": "ARMED",
-      "distance_to_trigger_pct": 1.9,
-      "progress_pct": 23.5,
+      "distance_to_trigger_pct": 0.19,
+      "progress_pct": 97.1,
       "eligible": 14,
-      "near": 0
+      "near": 7
     },
     {
       "no": 6,
@@ -95,10 +95,10 @@
       "timeframe": "1H",
       "side": "short",
       "state": "ARMED",
-      "distance_to_trigger_pct": 2.26,
-      "progress_pct": 30.4,
-      "eligible": 1,
-      "near": 0
+      "distance_to_trigger_pct": null,
+      "progress_pct": null,
+      "eligible": null,
+      "near": null
     }
   ],
   "trades_today": [],
@@ -144,5 +144,5 @@
     "note": "Backtest includes fees, slippage and funding. Past results do not guarantee future returns."
   },
   "legal": "Not financial advice. Past backtests and live results do not guarantee future returns. Restricted regions excluded (US, UK, JP, CA, AU, EEA, etc.).",
-  "sha256": "04ef33827875f5b089838e7c5b8c379e7559ed8d27d1c296a72eb343f3c1a2d6"
+  "sha256": "aa8e00aca76272b233e5f75b85ea6088613a214de74154d7879e042b9cb46e44"
 }

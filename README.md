@@ -26,7 +26,7 @@ that powers the live page — nothing here is typed by hand.
 
 | Metric | Value |
 |---|---:|
-| Live Day | 6 |
+| Live Day | 7 |
 | Closed trades | 0 |
 | Cumulative R | 0.00R |
 | Return since start | +0.02% |
@@ -36,16 +36,16 @@ that powers the live page — nothing here is typed by hand.
 | Open positions | 0 |
 | Kill switch | 0 / 5 |
 | Daily loss guard | 0.00% used of −5% |
-| As of | 2026-12-25 21:50 KST |
+| As of | 2026-12-26 21:50 KST |
 
 ## The 4 rules
 
 | # | Rule | Timeframe | Side | Live state | Distance to trigger |
 |---|---|---|---:|---:|---:|
-| ② | 1H StockBee Momentum Burst | 1H | LONG | ARMED | -1.10% away |
-| ③ | 4H Donchian Breakout | 4H | LONG | ARMED | 0.58% away |
-| ④ | 4H Breakdown Re-Entry | 4H | SHORT | ARMED | 1.90% away |
-| ⑥ | 1H Distribution Breakdown | 1H | SHORT | ARMED | 2.26% away |
+| ② | 1H StockBee Momentum Burst | 1H | LONG | ARMED | 1.90% away |
+| ③ | 4H Donchian Breakout | 4H | LONG | ARMED | 2.13% away |
+| ④ | 4H Breakdown Re-Entry | 4H | SHORT | ARMED | 0.19% away |
+| ⑥ | 1H Distribution Breakdown | 1H | SHORT | ARMED | — |
 
 - ② and ③ are the long engine · ④ and ⑥ are the short engine (switches on when the short bot goes live).
 - Board states: ARMED = watching · IN POSITION = trade open · OFFLINE = engine not live.
@@ -88,7 +88,7 @@ Each `daily/YYYY-MM-DD.json` carries a `sha256` field: the SHA-256 of the canoni
 ```python
 import hashlib, json
 
-doc = json.load(open("daily/2026-12-25.json", encoding="utf-8"))
+doc = json.load(open("daily/2026-12-26.json", encoding="utf-8"))
 claimed = doc.pop("sha256")
 
 def canon(x):
@@ -111,6 +111,7 @@ The same hash appears in the snapshot table below, on the live dashboard ledger 
 | [2026-12-23](daily/2026-12-23.json) | 4 | 0 | 0.00R | +0.02% | — | 0/5 | `c4c5203cb5fe…` |
 | [2026-12-24](daily/2026-12-24.json) | 5 | 0 | 0.00R | +0.02% | — | 0/5 | `d60a6d49d19a…` |
 | [2026-12-25](daily/2026-12-25.json) | 6 | 0 | 0.00R | +0.02% | — | 0/5 | `04ef33827875…` |
+| [2026-12-26](daily/2026-12-26.json) | 7 | 0 | 0.00R | +0.02% | — | 0/5 | `aa8e00aca762…` |
 
 ## What is published — and what is not
 

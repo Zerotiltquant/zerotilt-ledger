@@ -1,0 +1,148 @@
+{
+  "project": "P3",
+  "brand": "ZeroTilt",
+  "date": "2026-12-26",
+  "generated_at": "2026-12-26T21:50:24+09:00",
+  "generated_at_utc": "2026-12-26T12:50:24Z",
+  "source": {
+    "proof_id": "415bef4f6038",
+    "data_fresh": true,
+    "as_of": "2026-12-26T21:50:19+09:00",
+    "proof_url": "https://66-42-41-18.sslip.io/proof",
+    "api_url": "https://66-42-41-18.sslip.io/api/proof",
+    "telegram_url": "https://t.me/zerotiltquant",
+    "x_url": "https://x.com/zerotiltquant",
+    "github_url": "https://github.com/Zerotiltquant/zerotilt-ledger"
+  },
+  "live": {
+    "day": 7,
+    "hours": 151.3,
+    "return_pct": 0.02,
+    "today_return_pct": 0.0,
+    "max_drawdown_pct": -0.07,
+    "closed_trades": 0,
+    "open_positions": 0,
+    "wins": 0,
+    "losses": 0,
+    "win_rate_pct": null,
+    "cum_r": 0.0,
+    "avg_r": null,
+    "trades_today": 0,
+    "r_today": 0.0
+  },
+  "risk": {
+    "kill_switch": {
+      "used": 0,
+      "total": 5,
+      "halted": false
+    },
+    "daily_loss_guard": {
+      "day_pnl_pct": 0.0,
+      "loss_used_pct": 0.0,
+      "limit_pct": 5.0,
+      "halted_today": false
+    },
+    "max_risk_pct_per_trade": 1.5,
+    "max_leverage": 20.0,
+    "margin_cap_pct": 90.0,
+    "daily_entry_cap": 12,
+    "per_symbol_cap": 2,
+    "cooldown_hours": 24.0,
+    "poll_seconds": 30.0
+  },
+  "universe": {
+    "copy_ready_pairs": 67,
+    "master_universe": 76,
+    "scanned_live": 49
+  },
+  "rules": [
+    {
+      "no": 2,
+      "name": "1H StockBee Momentum Burst",
+      "timeframe": "1H",
+      "side": "long",
+      "state": "ARMED",
+      "distance_to_trigger_pct": 1.9,
+      "progress_pct": 23.5,
+      "eligible": 47,
+      "near": 0
+    },
+    {
+      "no": 3,
+      "name": "4H Donchian Breakout",
+      "timeframe": "4H",
+      "side": "long",
+      "state": "ARMED",
+      "distance_to_trigger_pct": 2.13,
+      "progress_pct": 73.0,
+      "eligible": 1,
+      "near": 0
+    },
+    {
+      "no": 4,
+      "name": "4H Breakdown Re-Entry",
+      "timeframe": "4H",
+      "side": "short",
+      "state": "ARMED",
+      "distance_to_trigger_pct": 0.19,
+      "progress_pct": 97.1,
+      "eligible": 14,
+      "near": 7
+    },
+    {
+      "no": 6,
+      "name": "1H Distribution Breakdown",
+      "timeframe": "1H",
+      "side": "short",
+      "state": "ARMED",
+      "distance_to_trigger_pct": null,
+      "progress_pct": null,
+      "eligible": null,
+      "near": null
+    }
+  ],
+  "trades_today": [],
+  "open_positions": [],
+  "backtest_reference": {
+    "period": "Jan 2020 – Dec 2026",
+    "markets": 78,
+    "timeframe": "1H",
+    "multiple_7y": 2482.7,
+    "avg_r": 0.557,
+    "win_rate_pct": 38.7,
+    "mdd_pct": -57.9,
+    "profit_factor": 1.89,
+    "trades": 1407,
+    "sum_r": 783.4,
+    "months": 82.6,
+    "trades_per_month": 17.0,
+    "long": {
+      "multiple_7y": 92.32,
+      "avg_r": 0.7,
+      "win_rate_pct": 35.0,
+      "mdd_pct": -58.2,
+      "profit_factor": 1.99,
+      "trades": 705,
+      "months": 82.5,
+      "sum_r": 493.5
+    },
+    "short": {
+      "multiple_7y": 19.75,
+      "avg_r": 0.363,
+      "win_rate_pct": 41.3,
+      "mdd_pct": -50.7,
+      "profit_factor": 1.65,
+      "trades": 756,
+      "months": 38.2,
+      "sum_r": 274.3
+    },
+    "costs_included": [
+      "fees",
+      "slippage",
+      "funding"
+    ],
+    "note": "Backtest includes fees, slippage and funding. Past results do not guarantee future returns."
+  },
+  "legal": "Not financial advice. Past backtests and live results do not guarantee future returns. Restricted regions excluded (US, UK, JP, CA, AU, EEA, etc.).",
+  "sha256": "aa8e00aca76272b233e5f75b85ea6088613a214de74154d7879e042b9cb46e44"
+}
